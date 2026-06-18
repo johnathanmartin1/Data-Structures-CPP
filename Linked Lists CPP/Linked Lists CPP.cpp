@@ -3,7 +3,8 @@
 
 #include <iostream>
 //#include "linked_list.hpp"
-#include "link_list_node.hpp"
+//#include "link_list_node.hpp"
+#include "link_list.hpp"
 #include <string>
 int main()
 {
@@ -17,16 +18,34 @@ int main()
     
     node2->set_next(node3);
     
-    std::cout << node1->get_value() << std::endl;
+    std::cout << node1->get_data() << std::endl;
     
-    std::cout << node1->get_next()->get_value() << std::endl;
+    std::cout << node1->get_next()->get_data() << std::endl;
    
-    std::cout << node1->get_next()->get_next()->get_value() << std::endl;
+    std::cout << node1->get_next()->get_next()->get_data() << std::endl;
+
+    node3->set_data("luke");
+
+    std::cout << node1->get_data() << std::endl;
+
+    std::cout << node1->get_next()->get_data() << std::endl;
+
+    std::cout << node1->get_next()->get_next()->get_data() << std::endl;
     
     delete node1;
     
     std::cout << "hi" << std::endl;
     
+
+    std::vector<int> vector = { 1,2,3,4,5,6,7,8,9 };
+
+    Linked_List<int> list = Linked_List<int>();
+
+    list.Builder(vector);
+
+    
+
+
     return 0;
 }
 

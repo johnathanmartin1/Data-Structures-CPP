@@ -27,7 +27,11 @@ public:
 	};
 
 	/*class methods*/
-	T get_value() {
+	void set_data(T new_data) {
+		this->data = new_data;
+	}
+
+	T get_data() {
 		return data;
 	};
 
