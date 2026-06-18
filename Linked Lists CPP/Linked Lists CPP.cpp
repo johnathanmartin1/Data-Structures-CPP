@@ -6,9 +6,11 @@
 //#include "link_list_node.hpp"
 #include "link_list.hpp"
 #include <string>
+#include <memory>
 int main()
 {
-    Node<std::string>* node1 = new Node<std::string>("hi");
+    //this code block tests teh node and adding pointers to the next node
+   /* Node<std::string>* node1 = new Node<std::string>("hi");
   
     Node<std::string>* node2 = new Node<std::string>("there");
     
@@ -34,17 +36,18 @@ int main()
     
     delete node1;
     
-    std::cout << "hi" << std::endl;
+    std::cout << "hi" << std::endl;*/
     
 
     std::vector<int> vector = { 1,2,3,4,5,6,7,8,9 };
 
-    Linked_List<int> list = Linked_List<int>();
+    std::unique_ptr<Linked_List<int>> list = std::make_unique<Linked_List<int>>();
 
-    list.Builder(vector);
+    list->builder(vector);
 
-    
+    std::cout << "length " << list->length()<<"\n";
 
+    list->print();
 
     return 0;
 }

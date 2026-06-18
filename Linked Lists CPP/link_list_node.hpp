@@ -17,6 +17,7 @@ private:
 	Node* next = nullptr;
 
 public:
+	
 	/*constructor*/
 	Node(T value, Node* next_ptr = nullptr) : data(value), next(next_ptr) {}
 
@@ -25,7 +26,7 @@ public:
 		delete next;
 		std::cout << "instance of Node class: " << this << ", deleted" << '\n';
 	};
-
+	
 	/*class methods*/
 	void set_data(T new_data) {
 		this->data = new_data;
