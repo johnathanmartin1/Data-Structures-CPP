@@ -4,7 +4,6 @@
 #include <iostream>
 #include <string>
 #include <memory>
-#include <string>
 
 /*_________________________Node_Class_______________________*/
 template <class T>
@@ -21,10 +20,15 @@ public:
 	/*constructor*/
 	Node(T value, Node* next_ptr = nullptr) : data(value), next(next_ptr) {}
 
+	Node(Node<T>& obj) {
+		data = obj.data;
+		next = nullptr;
+	}
+
 	/*destructor*/
 	~Node() {
 		delete next;
-		std::cout << "instance of Node class: " << this << ", deleted" << '\n';
+		//std::cout << "instance of Node class: " << this << ", deleted" << '\n';
 	};
 	
 	/*class methods*/
