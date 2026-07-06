@@ -30,9 +30,9 @@
               "Title": "link_list.hpp",
               "DocumentMoniker": "C:\\Users\\johna\\Documents\\Projects\\Data_Structures_CPP\\Linked Lists CPP\\link_list.hpp",
               "RelativeDocumentMoniker": "link_list.hpp",
-              "ToolTip": "C:\\Users\\johna\\Documents\\Projects\\Data_Structures_CPP\\Linked Lists CPP\\link_list.hpp",
-              "RelativeToolTip": "link_list.hpp",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAAAC4BAAAAAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\johna\\Documents\\Projects\\Data_Structures_CPP\\Linked Lists CPP\\link_list.hpp*",
+              "RelativeToolTip": "link_list.hpp*",
+              "ViewState": "AgIAANkAAAAAAAAAAIAwwPoAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-06-18T15:44:37.907Z",
               "IsPinned": true,
@@ -49,8 +49,7 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-06-17T21:06:15.624Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",

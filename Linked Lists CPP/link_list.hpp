@@ -17,7 +17,7 @@ public:
 	}
 
 
-	Linked_List(Linked_List<T>& obj) {
+	Linked_List( Linked_List<T>& obj) {
 		
 		Node<T>* new_head = new Node<T>(obj.head->get_data());
 		
@@ -248,7 +248,7 @@ Linked_List<T> operator+(Linked_List<T>& list0, Linked_List<T>& list1) {
 
 
 template <typename T>
-Linked_List<T> operator+( Linked_List<T>& list0, Node<T>& node) {
+Linked_List<T> operator+(Linked_List<T>& list0,  Node<T>& node) {
 	Linked_List<T> new_list0(list0);
 
 	Node<T>* current = new_list0.get_head();
@@ -268,7 +268,7 @@ Linked_List<T> operator+( Linked_List<T>& list0, Node<T>& node) {
 
 
 template <typename T>
-Linked_List<T> operator+(Node<T>& node, Linked_List<T>& list0) {
+Linked_List<T> operator+( Node<T>& node,  Linked_List<T>& list0) {
 	
 	Node<T>* new_node = new Node<T>(node.get_data());
 	

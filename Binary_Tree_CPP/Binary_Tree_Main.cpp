@@ -1,0 +1,24 @@
+#include "Binary_Tree.hpp"
+
+int main() {
+	// testing the vector halfing function
+	std::vector<int> vec = { 1,2,3,4,5,6,7,8,9, 10,11,12,13,14,15,16 };
+	std::pair<std::vector<int>, std::vector<int>> half = vec_half(vec);
+
+	for (int element : half.second) {
+		std::cout << element << '\n';
+	}
+	
+	Binary_Tree<int> tree = Binary_Tree<int>();
+	tree.breadth_build(vec);
+
+	std::cout << tree.get_head()->data << '\n';
+	std::cout << tree.get_head()->left->data << '\n';
+	std::cout << tree.get_head()->right->data << '\n';
+
+	//std::vector<std::vector<int>> binary_search_data = tree.binary_search();
+
+	tree.binary_search_print();
+
+	return 0;
+}
