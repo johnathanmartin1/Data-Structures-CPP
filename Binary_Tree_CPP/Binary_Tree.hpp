@@ -1,45 +1,50 @@
-#ifndef BINART_TREE
+#ifndef BINARY_TREE
 #define BINARY_TREE
 
+//-------------------------------------------Library Imports-----------------------------------------------------------
 #include <iostream>
-#include <vector>
-#include <memory>
-#include <deque>
+#include <vector>		//vector
+#include <memory>		
+#include <deque>		//deque
+#include <algorithm>	//sort
 
-template <typename T>
-std::pair<std::vector<T>, std::vector<T>> vec_half(std::vector<T>& vec) {
-	
-	std::pair<std::vector<T>, std::vector<T>> halfs;
-	
-	size_t vec_size = vec.size();
-	
-	if ((vec_size - 1) % 2 == 1) {
-	
-		vec_size = vec_size + 1;
-	}
-	
-	size_t vec_size_half = (vec_size - 1) / 2;
-	
-	std::vector<T> first_half(vec.begin() + 1, vec.begin() + 1 + vec_size_half);
-	
-	std::vector<T> second_half(vec.begin() + 1 + vec_size_half, vec.end());
-	
-	halfs.first = first_half;
-	
-	halfs.second =second_half;
-	
-	return halfs;
-}
+#include "Vector_Tools.hpp" //structs->vec_halfing_data, funcs->vec_halfing, vec_half
 
 
+
+//---------------------------------------------Node struct-------------------------------------------------------------
+/// <summary>
+/// A Node that can be used to build a binary tree.
+/// </summary>
+/// <typeparam name="T"></typeparam>
 template <typename T>
 struct Node {
+	
+	/// <summary>
+	///The data conatined at the node.
+	/// </summary>
 	T data{};
+	
+	/// <summary>
+	///A pointer to the next node on the right side of the current node.
+	/// </summary>
 	Node<T>* right;
+	
+	/// <summary>
+	///A pointer to the next node on the left side of the current pointer.
+	/// </summary>
 	Node<T>* left;
 
+	/// <summary>
+	/// A creation operator for the Node struct.
+	/// </summary>
+	/// <param name="right"></param>
+	/// <param name="left"></param>
 	Node(Node<T>* right = nullptr, Node<T>* left = nullptr) : right{ right }, left{ left } {}
 
+	/// <summary>
+	/// A destruction operator for the node struct.
+	/// </summary>
 	~Node() {
 		delete right;
 		delete left;
@@ -48,24 +53,61 @@ struct Node {
 };
 
 
-
+//------------------------------------------Binary Tree class----------------------------------------------------------
+/// <summary>
+/// A Binary tree class. Allows for construction of various types of binary tree utilisng the class methods breadth_build,
+/// binary_search_build from a given vector after object intialisation. Binary_Tree objects can be searched with the
+/// breadth first search function and printed to console with breadth_first_serach_print method.
+/// </summary>
+/// <typeparam name="T"></typeparam>
 template <typename T>
 class Binary_Tree {
 private:
+
+	/// <summary>
+	///Pointer to the root of the binary tree.
+	/// </summary>
 	Node<T>* head;
 
 public:
-	Binary_Tree(Node<T>* head = nullptr) : head{ head } {}
 
+
+	//----------------------------------Constructors and Destructors------------------------------------------------------
+	//--------------------------------------------------------------------------------------------------------------------
+	
+	/// <summary>
+	///Constructors of a binary tree object.
+	/// </summary>
+	Binary_Tree(Node<T>* head = nullptr) : head{ head } {}
+	
+	/// <summary>
+	///Destructor of a binary tree object.
+	/// </summary>
 	~Binary_Tree() {
 		delete head;
 		std::cout << "Binary Tree deleted" << '\n';
 	}
 
+
+	//--------------------------------------Getters and setters-----------------------------------------------------------
+	//--------------------------------------------------------------------------------------------------------------------
+	
+	/// <summary>
+	///Get head of binary tree.
+	/// </summary>
 	Node<T>* get_head() {
 		return head;
 	}
-
+	
+	
+	//--------------------------------------Class methods-----------------------------------------------------------------
+	//--------------------------------------------------------------------------------------------------------------------
+	
+	/// <summary>
+	/// Building a binary tree from a vector recursivly. Utilises the vec_half function.
+	/// </summary>
+	/// <param name="vec"></param>
+	/// <returns> nullptr if vector length is 0, the current tree node if the vector size is greater than 0.</returns>
 	Node<T>* build_tree_breadth(std::vector<T>& vec) {
 		if (vec.size() == 0) {
 			
@@ -78,20 +120,70 @@ public:
 
 		std::pair<std::vector<T>, std::vector<T>> half = vec_half(vec);
 
-		new_head->left = build_tree_breadth(half.first);
+		new_head -> left = build_tree_breadth(half.first);
 
-		new_head->right = build_tree_breadth(half.second);
+		new_head -> right = build_tree_breadth(half.second);
 		
 		return new_head;
 		
 	}
 
+
+	/// <summary>
+	/// Calls the build_tree_breadth function to create a binary tree and assigns teh head of the binary tree object to
+	/// the root of the created tree.
+	/// </summary>
+	/// <param name="vec"></param>
 	void breadth_build(std::vector<T>& vec) {
+		delete this->head;
+		this -> head = build_tree_breadth(vec);
+	}
+	
+	
+	/// <summary>
+	/// builds a binary search tree recursivly by node Utilises the struct vec_halfing_data and the function vec_halfing.
+	/// </summary>
+	/// <param name="vec"></param>
+	/// <returns>nullptr if vec size zero, current node when tree node is constructed<./returns>
+	Node<T>* build_tree_search(std::vector<T>& vec) {
+		if (vec.size() == 0) {
+			
+			return nullptr;
+		}
 		
-		this->head = build_tree_breadth(vec);
+		std::vector<T> sorted = vec;
+
+		std::sort(sorted.begin(), sorted.end());
+		
+		vec_halfing_data<T> halfed = vec_halfing(sorted);
+
+		Node<T>* current = new Node<T>();
+
+		current -> data = halfed.data;
+
+		current -> left = build_tree_search(halfed.lower);
+
+		current -> right = build_tree_search(halfed.higher);
+
+		return current;
 	}
 
-	std::vector<std::vector<T>> binary_search() {
+
+	/// <summary>
+	/// Call the build search tree function and creates a pointer to the root node as the head of the binary search tree. 
+	/// </summary>
+	/// <param name="vec"></param>
+	void binary_search_build(std::vector<T>& vec) {
+		delete this->head;
+		this->head = build_tree_search(vec);
+	}
+
+
+	/// <summary>
+	/// Perfoms a breadth first search on the bninary tree.
+	/// </summary>
+	/// <returns> vector of vectors containing each level in the binary tree</returns>
+	std::vector<std::vector<T>> breadth_first_search() {
 		
 		std::vector<std::vector<T>> data_by_breadth;
 		
@@ -110,7 +202,7 @@ public:
 				queue.pop_front();
 				
 				if (current) {
-				
+					
 					current_level.push_back(current->data);
 					
 					queue.push_back(current->left);
@@ -126,9 +218,13 @@ public:
 		return data_by_breadth;
 	}
 
-	void binary_search_print() {
+
+	/// <summary>
+	/// calls teh function breadth_first_search and prints out teh resulst to console.
+	/// </summary>
+	void breadth_first_search_print() {
 		
-		std::vector<std::vector<T>> results = this->binary_search();
+		std::vector<std::vector<T>> results = this->breadth_first_search();
 
 		for (std::vector<int> vec : results) {
 		
@@ -141,20 +237,26 @@ public:
 		}
 	}
 
+	Node<T>* invert_nodes(Node<T>* node) {
+		if (node == nullptr) {
+			return nullptr;
+		}
+		Node<T>* left = node->left;
+		Node<T>* right = node->right;
+		node->left = right;
+		node->right = left;
+		invert_nodes(node->left);
+		invert_nodes(node->right);
+		return node;
+	}
 
-	
+	void invert() {
+		this->head = invert_nodes(this->head);
+	}
 
-
-
-
-
-
+//--------------------------------------end of binary tree class-------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------------
 };
-
-
-
-
-
 
 
 
