@@ -146,6 +146,10 @@ int main()
 
         list8->print();
         std::cout << "\n\n\n";
+
+        list8->reverse();
+
+        list8->print();
     }
    
 

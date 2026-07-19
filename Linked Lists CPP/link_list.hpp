@@ -207,7 +207,22 @@ public:
 		previous->set_next(new_node);
 	}
 	
-		
+	void reverse_recursion(Node<T>* current) {
+		Node<T>* next = current->get_next();
+		if (next->get_next() != nullptr) {
+		reverse_recursion(next);
+		}
+		else {
+			this->head->set_next(nullptr);
+			this->head = next;
+		}
+		next->set_next(current);
+	}
+
+	void reverse() {
+		reverse_recursion(this->head);
+		//this->head->set_next(nullptr);
+	}
 
 	
 
