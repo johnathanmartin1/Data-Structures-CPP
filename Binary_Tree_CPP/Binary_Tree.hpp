@@ -237,6 +237,11 @@ public:
 		}
 	}
 
+	/// <summary>
+	/// Inverts a single node switching the left right pointers.
+	/// </summary>
+	/// <param name="node"></param>
+	/// <returns></returns>
 	Node<T>* invert_nodes(Node<T>* node) {
 		if (node == nullptr) {
 			return nullptr;
@@ -250,10 +255,116 @@ public:
 		return node;
 	}
 
+	/// <summary>
+	/// Inverts a binary tree by calling the invert nodes function.
+	/// </summary>
 	void invert() {
 		this->head = invert_nodes(this->head);
 	}
 
+	/// <summary>
+	/// Recursive pre depth first search.
+	/// </summary>
+	/// <param name="node"></param>
+	/// <param name="vec"></param>
+	void pre_depth_node_recursion(Node<T>* node, std::vector<T>& vec) {
+		if (node != nullptr) {
+			pre_depth_node_recursion(node->left, vec);
+			vec.push_back(node->data);
+			pre_depth_node_recursion(node->right, vec);
+		}
+	}
+
+	/// <summary>
+	/// Calls the pre_depth_node_recursion function for the object and returns the result as a vector.
+	/// </summary>
+	/// <returns> A vector of the pre depth search results.</returns>
+	std::vector<T> pre_depth_search() {
+		std::vector<T> result;
+		pre_depth_node_recursion(this->head, result);
+		return result;
+	}
+
+	/// <summary>
+	/// Prints out the pre depth search. Calls the pre_depth_search function.
+	/// </summary>
+	void pre_depth_search_print() {
+		std::vector<T> result = pre_depth_search();
+			for (T element : result) {
+				std::cout << element << ", ";
+		}
+		std::cout << "\n\n";
+	}
+
+	/// <summary>
+	/// Recursive in order depth first search.
+	/// </summary>
+	/// <param name="node"></param>
+	/// <param name="vec"></param>
+	void inorder_depth_node_recursion(Node<T>* node, std::vector<T>& vec) {
+		if (node != nullptr) {
+			vec.push_back(node->data);
+			inorder_depth_node_recursion(node->left, vec);
+			inorder_depth_node_recursion(node->right, vec);
+		}
+	}
+
+	/// <summary>
+	/// Calls the inorder_depth_node_recursion function for the object and returns the result as a vector.
+	/// </summary>
+	/// <returns>A vector of the in order depth first search results.</returns>
+	std::vector<T> inorder_depth_search() {
+		std::vector<T> result;
+		inorder_depth_node_recursion(this->head, result);
+		return result;
+	}
+
+	/// <summary>
+	/// Prints out the in order depth search. Calls the pre_depth_search function.
+	/// </summary>
+	void inorder_depth_search_print() {
+		std::vector<T> result = inorder_depth_search();
+		for (T element : result) {
+			std::cout << element << ", ";
+		}
+		std::cout << "\n\n";
+	}
+
+	/// <summary>
+	/// Recursive post depth first search.
+	/// </summary>
+	/// <param name="node"></param>
+	/// <param name="vec"></param>
+	void post_depth_node_recursion(Node<T>* node, std::vector<T>& vec) {
+		if (node != nullptr) {
+			post_depth_node_recursion(node->left, vec);
+			post_depth_node_recursion(node->right, vec);
+			vec.push_back(node->data);
+		}
+	}
+
+	/// <summary>
+	/// Calls the post_depth_node_recursion function for the object and returns the result as a vector.
+	/// </summary>
+	/// <returns>A vector of the post depth first search results.</returns>
+	std::vector<T> post_depth_search() {
+		std::vector<T> result;
+		post_depth_node_recursion(this->head, result);
+		return result;
+	}
+
+	/// <summary>
+	/// Prints out the post depth search. Calls the pre_depth_search function.
+	/// </summary>
+	void post_depth_search_print() {
+		std::vector<T> result = post_depth_search();
+		for (T element : result) {
+			std::cout << element << ", ";
+		}
+		std::cout << "\n\n";
+	}
+
+	
 //--------------------------------------end of binary tree class-------------------------------------------------------
 //---------------------------------------------------------------------------------------------------------------------
 };

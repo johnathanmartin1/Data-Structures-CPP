@@ -2,7 +2,7 @@
 
 int main() {
 	// testing the vector halfing function
-	std::vector<int> vec = { 1,2,3,4,5,6,7,8,9, 10,11,12,13,14,15,16 };
+	std::vector<int> vec = { 1,2,3,4,5,6,7 };
 	//std::pair<std::vector<int>, std::vector<int>> half = vec_half(vec);
 
 	//for (int element : half.second) {
@@ -21,12 +21,18 @@ int main() {
 	//tree.breadth_first_search_print();
 
 	//Binary_Tree<int> tree1 = Binary_Tree<int>();
-	tree.binary_search_build(vec);
+	//tree.binary_search_build(vec);
+
+	//tree.breadth_first_search_print();
+
+	//tree.invert();
 
 	tree.breadth_first_search_print();
 
-	tree.invert();
+	tree.pre_depth_search_print();
 
-	tree.breadth_first_search_print();
+	tree.inorder_depth_search_print();
+
+	tree.post_depth_search_print();
 	return 0;
 }
